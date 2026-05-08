@@ -1,5 +1,10 @@
 import requests
 import pandas as pd
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env
+load_dotenv()
 
 def search_linkedin_profile(name, api_key):
     params = {
@@ -16,14 +21,16 @@ def search_linkedin_profile(name, api_key):
             return link
     return "Not Found"
 
-# Your input names
+# Read API key from .env
+api_key = os.getenv("SERPAPI_KEY")
+
+# Input names
 names = ["Person 1", "Person 2"]
-api_key = "SERP API KEY Comes here"
 
 # Search and store results
 results = [{"Name": name, "LinkedIn URL": search_linkedin_profile(name, api_key)} for name in names]
 
 # Save to Excel
 df = pd.DataFrame(results)
-one_drive_path = "Output folder/file location"
-df.to_excel(one_drive_path, index=False)
+output_path = "output.xlsx"
+df.to_excel(output_path, index=False)
